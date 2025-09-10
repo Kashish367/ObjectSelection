@@ -1,0 +1,22 @@
+<!-- <template>
+    <lightning-card title={myTitle}> -->
+        <!-- <p>Heelo Everyone</p> -->
+    <!-- <lightning-button variant="brand" label="Show Button" onclick={ButtonOnClick}></lightning-button> -->
+    <!--<c-my-first-lwc></c-my-first-lwc>
+   <lightning-button variant="brand" label="change title" onclick={ChangeTitle}></lightning-button>
+   </lightning-card>
+</template> -->
+
+<template>
+    <lightning-card title="FullName">
+        <lightning-input name="firstName" label="First Name" onchange={onchangehandler}></lightning-input>
+        <lightning-input name="lastName" label="Last Name" onchange={onchangehandler}></lightning-input>
+    </lightning-card>
+
+    <lightning-card>
+        <h1>
+            Updated firstName is: <b>{fullName.firstName}</b>
+            Updated lastName is: <b>{fullName.lastName}</b>
+        </h1>
+    </lightning-card>
+</template>

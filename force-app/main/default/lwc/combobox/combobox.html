@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Salesforce All Accounts">
+    <lightning-combobox
+                    label = "status"
+                    placeholder = "Select Account"
+                    value={Value}
+                    onchange={onchangehandler}
+                    options ={options}>
+    </lightning-combobox>
+    <p>Here is the value: {Value}</p>
+    </lightning-card>
+    <template if:true={cardVisibility}>
+    <lightning-card title = 'Contact details'>
+        <div style = "height :200px">
+        <lightning-datatable   
+                key-field = "id"     
+                data = {data}
+                columns ={columns}>
+        </lightning-datatable> 
+        </div>
+    </lightning-card>
+</template>
+</template>

@@ -1,0 +1,9 @@
+<template>
+    <lightning-card title="Insert Records">
+        <lightning-input label = "Id" value={idValue}></lightning-input>
+        <lightning-input label="Name" onchange={NameInsert}></lightning-input>
+        <lightning-input label="Industry" onchange={industryinsert}></lightning-input>
+
+        <lightning-button label = "create Record" onclick={ValueChanger} variant="brand"></lightning-button>
+    </lightning-card>
+</template>

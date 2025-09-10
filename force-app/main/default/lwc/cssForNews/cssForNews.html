@@ -1,0 +1,14 @@
+<template>
+    <div class="blog-container">
+        <template for:each={articles} for:item="article">
+            <div key={article.id} class="blog-card">
+                <img src={article.image} alt="news image" class="blog-image" />
+                <div class="blog-content">
+                    <h2 class="blog-title">{article.title}</h2>
+                    <p class="blog-snippet">{article.snippet}</p>
+                    <a href={article.link} target="_blank" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="LwcCard">
+        <lightning-input 
+                type="number"
+                onchange={NumberUpdation}
+                value={CounterValue}
+                min="0"
+                max="100000000">
+    </lightning-input>
+    <lightning-button label="Add 100 to counter" onclick={handlecounter}></lightning-button>
+    <c-parent-to-child-child-component countervalue={CounterValue}></c-parent-to-child-child-component>
+</lightning-card>
+</template>

@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Contact Records">
+        <lightning-datatable
+                key-field="Id"
+                columns={columns}
+                data={data}
+                show-row-number-column
+                hide-checkbox-column
+                onsave={onSave}
+                draft-values={saveDraftValues}></lightning-datatable>
+    </lightning-card>
+</template>

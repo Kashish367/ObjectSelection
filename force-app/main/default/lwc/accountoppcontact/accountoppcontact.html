@@ -1,0 +1,7 @@
+<template>
+    <lightning-button variant="brand" label={ButtonValue} onclick={OnclickHandler}></lightning-button>
+    <template if:true={showDatatable}>
+    <lightning-datatable key-field="id" data={oppRecords} columns={columns1}></lightning-datatable>
+    <lightning-datatable key-field="id" data={contactRecords} columns={columns2}></lightning-datatable>
+    </template>
+</template>

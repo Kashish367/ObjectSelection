@@ -1,0 +1,49 @@
+<template>
+<lightning-card title = "Object and Field Selection">
+     <div class="slds-p-around_medium">
+     <lightning-combobox
+        label="Select Objects"
+        name="objects"
+        placeholder="Select an object"
+        onchange={handlechangevalue}
+        value={Value}
+        options={options}>
+      </lightning-combobox>
+    </div>
+    <lightning-button if:true={ShowButton} onclick={handleClick} label="Generate fields" class="slds-m-around_medium"
+      variant="brand"></lightning-button>
+    <template if:true={generateFields}>
+        <div class="slds-p-around_medium">
+          <lightning-dual-listbox
+            name="fields"
+            label="Select Fields"
+            source-label="Available fields"
+            selected-label="Selected fields"
+            options={fieldOptions}
+            value={selectedfields}
+            onchange={handleFieldChange}>
+          </lightning-dual-listbox>
+        </div>  
+    </template>
+
+    <template if:true={isLoading}>
+      <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+
+    <template if:true={tabledata}>
+        <div class="slds-p-around_medium" style=height:410px>
+            <lightning-datatable
+            key-field="Id"
+            data={showedData}
+            columns={tablecolumns}
+            draft-values={draftValues}
+            onsave={onsave}
+            onloadmore={handleLoadMore}
+            enable-infinite-loading
+            is-loading={isLoading}>
+        </lightning-datatable>
+        </div>
+    </template>
+    
+</lightning-card>
+</template>
