@@ -1,9 +1,0 @@
-<template>
-    <lightning-card title="Related Contacts">
-        <lightning-button variant="brand" label={ButtonValue} omclick={OnclickHandler}></lightning-button>
-    </lightning-card>
-    <template if:true={showDatatable}>
-    <lightning-datatable key-field="id" data={opportunitydata} columns={columns1}></lightning-datatable>
-    <lightning-datatable key-field="id" data={contactdata} columns={columns2}></lightning-datatable>
-    </template>
-</template>
