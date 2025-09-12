@@ -1,5 +1,5 @@
 @isTest
-public class ApexTestClassForObject {
+public class ObjectSelectionTestClass {
 
     @testSetup
     static void setupData() {
