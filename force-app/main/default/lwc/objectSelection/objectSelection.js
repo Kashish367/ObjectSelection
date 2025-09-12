@@ -5,12 +5,6 @@ import getAllRecords from '@salesforce/apex/ObjectClassSelection.GetAllRecords';
 import updateRecord from '@salesforce/apex/ObjectClassSelection.updateRecords';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
-const nonEditableFields = [
-    'Id', 'OwnerId', 'CreatedDate', 'CreatedById', 'LastModifiedDate', 
-    'LastModifiedById', 'LastActivityDate',
-    'LastReferencedDate', 'LastViewedDate','CurrencyIsoCode'
-];
-
 export default class ObjectSelection extends LightningElement {
     @track Value='';
     @track options =[];
@@ -65,15 +59,13 @@ export default class ObjectSelection extends LightningElement {
     handlechangevalue(event){
         this.Value = event.target.value;
         this.selectedfields=[];
+        this.fieldOptions=[];
         this.tabledata=null;
         this.tablecolumns=[];
         this.ShowButton=true;
         getAllFields({ObjName:this.Value})
         .then(Result =>{
-            this.fieldOptions= Result.map(obj=>({
-                label:obj,
-                value:obj
-            }));
+            this.fieldOptions= Result;
         })
         .catch(error => {
                 console.error(error);
@@ -86,18 +78,23 @@ export default class ObjectSelection extends LightningElement {
     }
 
     loadAllData(){
+        const selectedFieldObjects = this.fieldOptions.filter(opt =>
+            this.selectedfields.includes(opt.value)
+        );
+
+        this.tablecolumns = selectedFieldObjects.map(field => {
+            return {
+                label: field.label,       
+                fieldName: field.value,
+                editable: field.updateable === 'true' ? true : false   
+            };
+        });
+
         getAllRecords({ObjName:this.Value,
             Fields:this.selectedfields})
         .then(result=>{
             this.tabledata=result;
             this.showedData = this.tabledata.slice(0, 20);
-            this.tablecolumns = this.selectedfields.map(fname=>({
-                label:fname,
-                fieldName:fname,
-                editable:!nonEditableFields.includes(fname)    
-            }))
-            console.log('tablecolumn is'+JSON.stringify(this.tablecolumns));
-            // if(this.tablecolumns)
         })
         .catch(error=>{
             console.log("error is"+ error);
@@ -135,12 +132,6 @@ export default class ObjectSelection extends LightningElement {
         this.draftValues=event.detail.draftValues;
         this.updateRecords(this.draftValues);
     }
-    // handleLoadMore() {
-    //     console.log('handleLoadMore called');
-    //    // this.isLoading = true;
-    //     this.showedData = this.records.slice(0, this.showedData.length + 20);
-    //    // this.isLoading = false;
-    // }
     showToastMessage(title , message, variant){
         this.dispatchEvent(
             new ShowToastEvent({

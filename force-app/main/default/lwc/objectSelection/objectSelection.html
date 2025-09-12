@@ -12,7 +12,8 @@
     </div>
     <lightning-button if:true={ShowButton} onclick={handleClick} label="Generate fields" class="slds-m-around_medium"
       variant="brand"></lightning-button>
-    <template if:true={generateFields}>
+
+    <template if:false={ShowButton}>
         <div class="slds-p-around_medium">
           <lightning-dual-listbox
             name="fields"
@@ -44,6 +45,6 @@
         </lightning-datatable>
         </div>
     </template>
-    
+
 </lightning-card>
 </template>

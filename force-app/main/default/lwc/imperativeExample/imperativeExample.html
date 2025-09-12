@@ -1,8 +1,0 @@
-<template>
-    <lightning-card title = 'Load Data from org'>
-        <lightning-datatable if:true={showDataParameter}
-                        key-field="Id" data={data} columns={columns}>
-        </lightning-datatable>
-    </lightning-card>
-        <lightning-button variant="brand" label={DataOnClickButtons} onclick={getDatFromOrg}></lightning-button>
-</template>
